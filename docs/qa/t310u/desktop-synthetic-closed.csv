@@ -1,0 +1,2 @@
+source,source_row_reference,row_type,customer_ref,effective_date,amount,original_issue_date,original_due_date,original_invoice_number,description
+t310u_desktop_legacy,R-CLOSED,opening_receivable,t310u-desktop-client@acme.in,2026-12-01,100.00,2025-11-15,2026-02-28,LEG-CLOSED,Closed-period row

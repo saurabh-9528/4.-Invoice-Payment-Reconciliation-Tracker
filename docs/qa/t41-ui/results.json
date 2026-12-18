@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "run": "256dc476",
+  "results": [
+    {
+      "screen": "Desktop",
+      "viewport": "1440x900",
+      "pendingReuse": {
+        "firstStatus": 201,
+        "firstReplayed": false,
+        "replayStatus": 200,
+        "replayReplayed": true,
+        "samePaymentId": true,
+        "pendingBadgeShown": true,
+        "feedbackShown": true
+      },
+      "success": {
+        "simulateStatus": 200,
+        "paidAfterRefresh": true,
+        "outstandingAfterRefresh": 0,
+        "receiptButtonVisible": true,
+        "receiptDownload": {
+          "filename": "<redacted>-receipt.pdf",
+          "bytes": 2293,
+          "pdfMagic": true
+        },
+        "receiptHttp": {
+          "status": 200,
+          "contentType": "application/pdf",
+          "cacheControl": "no-store"
+        },
+        "reloadStillPaid": true
+      },
+      "failure": {
+        "simulateStatus": 200,
+        "simulatedStatus": "failed",
+        "receiptId": null,
+        "unpaidAfterRefresh": true,
+        "balanceBeforeMinor": 1250000,
+        "balanceAfterRefreshMinor": 1250000,
+        "balanceUnchanged": true,
+        "pendingCleared": true,
+        "payRemainsAvailable": true,
+        "reloadStillUnpaid": true
+      },
+      "axe": {
+        "successInitial": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successPending": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successReused": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successPaid": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "failureInitial": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "failureRefreshed": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        }
+      },
+      "screenshots": [
+        "desktop-success-initial.png",
+        "desktop-success-pending.png",
+        "desktop-success-reused.png",
+        "desktop-success-paid.png",
+        "desktop-success-reloaded.png",
+        "desktop-failure-initial.png",
+        "desktop-failure-refreshed.png",
+        "desktop-failure-reloaded.png"
+      ]
+    },
+    {
+      "screen": "Mobile",
+      "viewport": "375x812",
+      "pendingReuse": {
+        "firstStatus": 201,
+        "firstReplayed": false,
+        "replayStatus": 200,
+        "replayReplayed": true,
+        "samePaymentId": true,
+        "pendingBadgeShown": true,
+        "feedbackShown": true
+      },
+      "success": {
+        "simulateStatus": 200,
+        "paidAfterRefresh": true,
+        "outstandingAfterRefresh": 0,
+        "receiptButtonVisible": true,
+        "receiptDownload": {
+          "filename": "<redacted>-receipt.pdf",
+          "bytes": 2292,
+          "pdfMagic": true
+        },
+        "receiptHttp": {
+          "status": 200,
+          "contentType": "application/pdf",
+          "cacheControl": "no-store"
+        },
+        "reloadStillPaid": true
+      },
+      "failure": {
+        "simulateStatus": 200,
+        "simulatedStatus": "failed",
+        "receiptId": null,
+        "unpaidAfterRefresh": true,
+        "balanceBeforeMinor": 1250000,
+        "balanceAfterRefreshMinor": 1250000,
+        "balanceUnchanged": true,
+        "pendingCleared": true,
+        "payRemainsAvailable": true,
+        "reloadStillUnpaid": true
+      },
+      "axe": {
+        "successInitial": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successPending": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successReused": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "successPaid": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "failureInitial": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        },
+        "failureRefreshed": {
+          "violations": 0,
+          "incomplete": 0,
+          "passes": 32
+        }
+      },
+      "screenshots": [
+        "mobile-success-initial.png",
+        "mobile-success-pending.png",
+        "mobile-success-reused.png",
+        "mobile-success-paid.png",
+        "mobile-success-reloaded.png",
+        "mobile-failure-initial.png",
+        "mobile-failure-refreshed.png",
+        "mobile-failure-reloaded.png"
+      ]
+    }
+  ]
+}

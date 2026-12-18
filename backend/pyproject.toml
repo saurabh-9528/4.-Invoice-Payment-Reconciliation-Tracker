@@ -1,0 +1,20 @@
+[project]
+name = "invoice-reconciliation-backend"
+version = "0.1.0"
+description = "FastAPI backend for Invoice & Payment Reconciliation Tracker"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.111.0,<1.0.0",
+  "python-multipart>=0.0.7,<0.0.10",
+  "uvicorn>=0.30.0,<1.0.0",
+  "sqlalchemy>=2.0.45,<3.0.0",
+  "alembic>=1.13.1,<2.0.0",
+  "psycopg2-binary>=2.9.11,<3.0.0",
+  "pydantic-settings>=2.0.0,<3.0.0",
+  "email-validator>=2.0.0,<3.0.0",
+  "tzdata>=2024.1",
+  "reportlab>=4.0.0,<5.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

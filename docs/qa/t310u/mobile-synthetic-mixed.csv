@@ -1,0 +1,6 @@
+source,source_row_reference,row_type,customer_ref,effective_date,amount,original_issue_date,original_due_date,original_invoice_number,description
+t310u_mobile_legacy,R-1001,opening_receivable,t310u-mobile-client@acme.in,2026-12-01,12500.00,2025-11-15,2026-02-28,LEG-1001,"Legacy receivable, migrated"
+t310u_mobile_legacy,C-1001,opening_credit,t310u-mobile-client@acme.in,2026-12-01,3200.25,,,,"Legacy credit, migrated"
+t310u_mobile_legacy,R-BAD,opening_receivable,t310u-mobile-client@acme.in,2026-12-01,12.345,2025-11-15,2026-02-28,LEG-BAD,Invalid precision row
+t310u_mobile_legacy,R-CONFLICT,opening_receivable,t310u-mobile-client@acme.in,2026-12-01,500.00,2025-11-15,2026-02-28,LEG-CONFLICT-1,First conflicting row
+t310u_mobile_legacy,R-CONFLICT,opening_receivable,t310u-mobile-client@acme.in,2026-12-01,600.00,2025-11-15,2026-02-28,LEG-CONFLICT-2,Second conflicting row

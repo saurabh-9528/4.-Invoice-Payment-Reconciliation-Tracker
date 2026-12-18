@@ -1,0 +1,3 @@
+Transaction Date,Narration,Reference,Debit Amount,Credit Amount,Running Balance
+2026-12-02,QA OPEN MONTH CREDIT,QA210-OPEN,,315,315
+2026-11-22,QA CLOSED MONTH CREDIT,QA210-CLOSED,,725,1040
