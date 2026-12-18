@@ -461,6 +461,28 @@ export interface OpeningBalanceCommitResult {
   replayed: boolean;
 }
 
+export interface ReconciliationReportOut {
+  collection: Record<string, number>;
+  reconciliation: Record<string, number>;
+  unmatched_bank_credits: Array<{ bank_transaction_id: string; txn_date: string; remaining_minor: number }>;
+  unmatched_payouts: Array<{ payout_id: string; settlement_date: string; net_minor: number }>;
+}
+
+export interface CustomerStatementOut {
+  summary: { opening_balance_minor: number; closing_balance_minor: number };
+  receivable_movements: Array<{ entry_id: string; entry_date: string; description: string; receivable_delta_minor: number; running_balance_minor: number }>;
+  receipts_summary: { unapplied_closing_minor: number };
+  receipts: Array<{ receipt_id: string; receipt_date: string; amount_minor: number; unapplied_minor: number }>;
+}
+
+function reportPath(wsId: string, report: string, filters: Record<string, string | undefined>) {
+  const query = new URLSearchParams();
+  for (const [name, value] of Object.entries(filters)) {
+    if (value) query.set(name, value);
+  }
+  return `/v1/workspaces/${encodeURIComponent(wsId)}/reports/${report}${query.size ? `?${query}` : ""}`;
+}
+
 export const api = {
   previewOpeningBalanceImport: (
     ws: string,
@@ -639,10 +661,18 @@ export const api = {
       method: "POST",
       body: JSON.stringify(payload),
     }),
-  getAging: (wsId: string, asOf?: string) => {
-    const qs = asOf ? `?as_of=${encodeURIComponent(asOf)}` : "";
-    return request<AgingReportOut>(`/v1/workspaces/${wsId}/reports/aging${qs}`);
-  },
+  getAging: (wsId: string, asOf?: string, customerId?: string) =>
+    request<AgingReportOut>(reportPath(wsId, "aging", { as_of: asOf, customer_id: customerId })),
+  getReconciliationReport: (wsId: string, fromDate: string, toDate: string) =>
+    request<ReconciliationReportOut>(reportPath(wsId, "reconciliation", { from_date: fromDate, to_date: toDate })),
+  getCustomerStatement: (wsId: string, customerId: string, fromDate: string, toDate: string) =>
+    request<CustomerStatementOut>(reportPath(wsId, `customer-statements/${encodeURIComponent(customerId)}`, { from_date: fromDate, to_date: toDate })),
+  exportAging: async (wsId: string, asOf: string, customerId?: string) =>
+    (await requestResponse(reportPath(wsId, "aging/export.csv", { as_of: asOf, customer_id: customerId }))).blob(),
+  exportReconciliation: async (wsId: string, fromDate: string, toDate: string) =>
+    (await requestResponse(reportPath(wsId, "reconciliation/export.csv", { from_date: fromDate, to_date: toDate }))).blob(),
+  exportCustomerStatement: async (wsId: string, customerId: string, fromDate: string, toDate: string) =>
+    (await requestResponse(reportPath(wsId, `customer-statements/${encodeURIComponent(customerId)}/export.csv`, { from_date: fromDate, to_date: toDate }))).blob(),
   invoicePdfUrl: (wsId: string, invId: string) =>
     `${API_BASE}/v1/workspaces/${wsId}/invoices/${invId}/pdf`,
 
