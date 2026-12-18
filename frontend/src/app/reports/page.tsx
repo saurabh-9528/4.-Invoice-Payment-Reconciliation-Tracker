@@ -8,7 +8,7 @@ import { formatDate, formatInr } from "@/lib/format";
 
 const input = "rounded-lg border border-[#DDE4EC] bg-white px-3 py-2 text-[#142337]";
 const button = "rounded-lg bg-[#006B61] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60";
-const card = "space-y-4 rounded-xl border border-[#DDE4EC] bg-white p-4";
+const card = "min-w-0 space-y-4 rounded-xl border border-[#DDE4EC] bg-white p-4";
 
 function localDate(timezone: string) {
   return new Intl.DateTimeFormat("sv-SE", {
@@ -37,11 +37,11 @@ function Metrics({ values }: { values: Record<string, number> }) {
   );
 }
 
-function Rows({ headers, rows }: { headers: string[]; rows: Array<{ id: string; cells: ReactNode[] }> }) {
+function Rows({ label, headers, rows }: { label: string; headers: string[]; rows: Array<{ id: string; cells: ReactNode[] }> }) {
   if (!rows.length) return <p className="text-sm text-[#53647A]">No records for these filters.</p>;
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+    <div role="region" aria-label={label} tabIndex={0} className="overflow-x-auto rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006B61]">
+      <table className="w-full bg-white text-left text-sm text-[#142337]">
         <thead><tr>{headers.map((label) => <th key={label} scope="col" className="border-b px-3 py-2">{label}</th>)}</tr></thead>
         <tbody>{rows.map(({ id, cells }) => (
           <tr key={id}>{cells.map((cell, i) => <td key={headers[i]} className="border-b px-3 py-2">{cell}</td>)}</tr>
@@ -153,16 +153,16 @@ function ReportsContent({ ctx }: { ctx: AppContextValue }) {
             <h2 className="text-lg font-semibold">Receivables Aging</h2>
             <p>As of {formatDate(aging.as_of)}</p>
             <Metrics values={{ total_outstanding_minor: aging.total_outstanding_minor, current_minor: aging.buckets.current, days_1_30_minor: aging.buckets.days_1_30, days_31_60_minor: aging.buckets.days_31_60, days_61_90_minor: aging.buckets.days_61_90, days_90_plus_minor: aging.buckets.days_90_plus }} />
-            <Rows headers={["Invoice", "Due date", "Outstanding"]} rows={aging.items.map((row) => ({ id: row.invoice_id, cells: [row.invoice_number ?? row.invoice_id, formatDate(row.due_date), formatInr(row.outstanding_minor)] }))} />
+            <Rows label="Invoice aging" headers={["Invoice", "Due date", "Outstanding"]} rows={aging.items.map((row) => ({ id: row.invoice_id, cells: [row.invoice_number ?? row.invoice_id, formatDate(row.due_date), formatInr(row.outstanding_minor)] }))} />
             {canExport && <button type="button" className={button} disabled={exporting} onClick={() => download(`aging-${filters.asOf}.csv`, () => api.exportAging(wsId, filters.asOf, filters.customer))}>Download Aging CSV</button>}
           </section>}
           {reconciliation && <section className={card}>
             <h2 className="text-lg font-semibold">Reconciliation &amp; Collections</h2>
             <Metrics values={{ ...reconciliation.collection, ...reconciliation.reconciliation }} />
             <h3 className="font-semibold">Unmatched bank credits</h3>
-            <Rows headers={["Date", "Remaining"]} rows={reconciliation.unmatched_bank_credits.map((row) => ({ id: row.bank_transaction_id, cells: [formatDate(row.txn_date), formatInr(row.remaining_minor)] }))} />
+            <Rows label="Unmatched bank credits" headers={["Date", "Remaining"]} rows={reconciliation.unmatched_bank_credits.map((row) => ({ id: row.bank_transaction_id, cells: [formatDate(row.txn_date), formatInr(row.remaining_minor)] }))} />
             <h3 className="font-semibold">Unmatched payouts</h3>
-            <Rows headers={["Settlement date", "Net"]} rows={reconciliation.unmatched_payouts.map((row) => ({ id: row.payout_id, cells: [formatDate(row.settlement_date), formatInr(row.net_minor)] }))} />
+            <Rows label="Unmatched payouts" headers={["Settlement date", "Net"]} rows={reconciliation.unmatched_payouts.map((row) => ({ id: row.payout_id, cells: [formatDate(row.settlement_date), formatInr(row.net_minor)] }))} />
             {canExport && <button type="button" className={button} disabled={exporting} onClick={() => download(`reconciliation-${filters.from}-${filters.to}.csv`, () => api.exportReconciliation(wsId, filters.from, filters.to))}>Download Reconciliation CSV</button>}
           </section>}
           <section className={card}>
@@ -170,10 +170,10 @@ function ReportsContent({ ctx }: { ctx: AppContextValue }) {
             {statement ? <>
               <Metrics values={{ opening_balance_minor: statement.summary.opening_balance_minor, closing_balance_minor: statement.summary.closing_balance_minor }} />
               <h3 className="font-semibold">Receivable movements</h3>
-              <Rows headers={["Date", "Description", "Movement", "Running balance"]} rows={statement.receivable_movements.map((row) => ({ id: row.entry_id, cells: [formatDate(row.entry_date), row.description, formatInr(row.receivable_delta_minor), formatInr(row.running_balance_minor)] }))} />
+              <Rows label="Receivable movements" headers={["Date", "Description", "Movement", "Running balance"]} rows={statement.receivable_movements.map((row) => ({ id: row.entry_id, cells: [formatDate(row.entry_date), row.description, formatInr(row.receivable_delta_minor), formatInr(row.running_balance_minor)] }))} />
               <h3 className="font-semibold">Receipt activity</h3>
               <Metrics values={statement.receipts_summary} />
-              <Rows headers={["Date", "Receipt amount", "Unapplied"]} rows={statement.receipts.map((row) => ({ id: row.receipt_id, cells: [formatDate(row.receipt_date), formatInr(row.amount_minor), formatInr(row.unapplied_minor)] }))} />
+              <Rows label="Receipt activity" headers={["Date", "Receipt amount", "Unapplied"]} rows={statement.receipts.map((row) => ({ id: row.receipt_id, cells: [formatDate(row.receipt_date), formatInr(row.amount_minor), formatInr(row.unapplied_minor)] }))} />
               {canExport && <button type="button" className={button} disabled={exporting} onClick={() => download(`statement-${filters.from}-${filters.to}.csv`, () => api.exportCustomerStatement(wsId, filters.customer, filters.from, filters.to))}>Download Statement CSV</button>}
             </> : <p>Select a customer and apply filters to view a statement.</p>}
           </section>
